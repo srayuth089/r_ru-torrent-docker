@@ -1,0 +1,47 @@
+# ─── rtorrent configuration ────────────────────────────────────────
+# Daemon mode
+system.daemon.set = 1
+system.umask.set = 0007
+
+# ─── Directories ───────────────────────────────────────────────────
+directory.default.set = /srv/rtorrent/download
+session.path.set = /srv/rtorrent/.session
+session.use_lock.set = 0
+
+# ─── Network / Ports ──────────────────────────────────────────────
+network.port_range.set = 6881-6889
+network.port_random.set = yes
+
+# ─── SCGI (communication with ruTorrent via unix socket) ──────────
+network.scgi.open_local = /run/rtorrent/rpc.socket
+execute.nothrow = chmod,770,/run/rtorrent/rpc.socket
+
+# ─── Tor SOCKS5 proxy ─────────────────────────────────────────────
+# Traffic is routed through Tor via torsocks wrapper (see entrypoint.sh)
+# torsocks intercepts all TCP/DNS and routes through SOCKS5
+# network.proxy_address.set is NOT used (SOCKS4 only, can't resolve hostnames)
+
+# ─── Disable DHT/PEX (leaks real IP outside Tor) ──────────────────
+dht.mode.set = disable
+protocol.pex.set = no
+trackers.use_udp.set = no
+
+# ─── Encryption (force encrypted connections) ─────────────────────
+protocol.encryption.set = allow_incoming,try_outgoing,enable_retry
+
+# ─── Throttle ─────────────────────────────────────────────────────
+throttle.global_down.max_rate.set_kb = 0
+throttle.global_up.max_rate.set_kb = 0
+throttle.max_peers.normal.set = 100
+throttle.max_peers.seed.set = 80
+throttle.max_uploads.set = 50
+throttle.min_peers.normal.set = 40
+throttle.min_peers.seed.set = 10
+
+# ─── Watch directories ────────────────────────────────────────────
+schedule2 = watch_load, 10, 10, ((load.start, (cat, /srv/rtorrent/watch/load/, "*.torrent")))
+schedule2 = watch_start, 10, 10, ((load.start, (cat, /srv/rtorrent/watch/start/, "*.torrent")))
+
+# ─── Logging ──────────────────────────────────────────────────────
+log.open_file = "rtorrent", /srv/rtorrent/log/rtorrent.log
+log.add_output = "info", "rtorrent"

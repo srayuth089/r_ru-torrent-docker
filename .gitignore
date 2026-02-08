@@ -1,0 +1,5 @@
+downloads/
+watch/
+*.torrent
+.DS_Store
+.env

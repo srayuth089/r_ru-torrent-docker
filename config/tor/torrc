@@ -1,0 +1,28 @@
+# Tor SOCKS proxy configuration (local, same container)
+SocksPort 127.0.0.1:9050
+
+# Transparent proxy port (iptables redirects rtorrent traffic here)
+TransPort 127.0.0.1:9040
+
+# DNS resolution through Tor
+DNSPort 127.0.0.1:5353
+AutomapHostsOnResolve 1
+
+# Disable exit relay (we are client only)
+ExitRelay 0
+ExitPolicy reject *:*
+
+# Performance tuning
+CircuitBuildTimeout 30
+LearnCircuitBuildTimeout 1
+NumEntryGuards 6
+KeepalivePeriod 60
+NewCircuitPeriod 15
+MaxCircuitDirtiness 600
+
+# Control port for Nyx monitoring (no password, local only)
+ControlPort 127.0.0.1:9051
+CookieAuthentication 1
+
+# Logging
+Log notice stdout

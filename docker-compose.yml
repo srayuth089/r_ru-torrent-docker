@@ -1,0 +1,27 @@
+# ╔══════════════════════════════════════════════════════════════════╗
+# ║  ruTorrent + rtorrent + Tor — Single Image                     ║
+# ╚══════════════════════════════════════════════════════════════════╝
+
+services:
+  rutorrent:
+    build: .
+    # image: srayuth089/r_ru-torrent-docker:latest  # uncomment to use pre-built
+    container_name: rutorrent-tor
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "8080:80"
+      - "6881-6889:6881-6889"
+    volumes:
+      - ./downloads:/srv/rtorrent/download
+      - rtorrent-session:/srv/rtorrent/.session
+      - rtorrent-logs:/srv/rtorrent/log
+      - ./watch/load:/srv/rtorrent/watch/load
+      - ./watch/start:/srv/rtorrent/watch/start
+    environment:
+      - TZ=Asia/Bangkok
+
+volumes:
+  rtorrent-session:
+  rtorrent-logs:
